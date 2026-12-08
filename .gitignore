@@ -1,0 +1,23 @@
+# Kunci tanda tangan — JANGAN pernah dibagikan / Signing keys — NEVER share these
+*.keystore
+*.jks
+keystore.properties
+
+# APK hasil rakit / Built APKs
+*.apk
+
+# Keluaran bangun / Build output
+build/
+gen/
+classes/
+dex/
+
+# Berkas cadangan data pengguna / User backup files
+*_backup_*.json
+qwacky_backup*.json
+*.qwacky-backup
+
+# Lain-lain / Misc
+.DS_Store
+*.local
+*.idsig
