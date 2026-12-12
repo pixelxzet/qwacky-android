@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pixelxzet/qwacky-android/releases/tag/v1.1"><img src="https://img.shields.io/badge/version-1.1-orange" alt="Versi 1.1"></a>
+  <a href="https://github.com/pixelxzet/qwacky-android/releases/tag/v1.2"><img src="https://img.shields.io/badge/version-1.2-orange" alt="Versi 1.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Lisensi MIT"></a>
   <img src="https://img.shields.io/badge/platform-Android%208.0%2B-green" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/status-unofficial%20client-yellow" alt="Klien tidak resmi">
@@ -66,8 +66,8 @@ aslimu.
 
 ## Pasang
 
-Unduh **`qwacky-1.1.apk`** dari
-[halaman Release](https://github.com/pixelxzet/qwacky-android/releases/tag/v1.1),
+Unduh **`qwacky-1.2.apk`** dari
+[halaman Release](https://github.com/pixelxzet/qwacky-android/releases/tag/v1.2),
 buka berkasnya di HP (Android 8.0 ke atas), lalu masuk seperti di atas.
 Memasang versi baru menimpa versi lama — akun dan aliasmu tetap utuh.
 
@@ -125,7 +125,7 @@ lewat [Issues](https://github.com/pixelxzet/qwacky-android/issues).
 </p>
 
 <p align="center">
-  <a href="https://github.com/pixelxzet/qwacky-android/releases/tag/v1.1"><img src="https://img.shields.io/badge/version-1.1-orange" alt="Version 1.1"></a>
+  <a href="https://github.com/pixelxzet/qwacky-android/releases/tag/v1.2"><img src="https://img.shields.io/badge/version-1.2-orange" alt="Version 1.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/platform-Android%208.0%2B-green" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/status-unofficial%20client-yellow" alt="Unofficial client">
@@ -178,8 +178,8 @@ real email address.
 
 ## Install
 
-Download **`qwacky-1.1.apk`** from the
-[Releases page](https://github.com/pixelxzet/qwacky-android/releases/tag/v1.1),
+Download **`qwacky-1.2.apk`** from the
+[Releases page](https://github.com/pixelxzet/qwacky-android/releases/tag/v1.2),
 open it on your phone (Android 8.0 or newer), then sign in as above.
 Installing a newer version over an older one keeps your account and
 aliases intact.

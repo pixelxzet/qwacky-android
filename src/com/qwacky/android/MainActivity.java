@@ -115,6 +115,12 @@ import java.util.concurrent.Executors;
  * Tentang (mengecek rilis terbaru di GitHub, tanpa izin baru) dan nama
  * pengembang pixelxzet di halaman yang sama.
  *
+ * Rilis 1.2 memperbaiki bug ganti bahasa: akun yang hanya punya kunci
+ * alamat (hasil pulihkan cadangan ekstensi) tidak lagi dilempar ke
+ * layar Masuk saat bahasa diganti. Pemeriksaan "sedang masuk" di
+ * jalur ganti bahasa kini sama seperti saat aplikasi pertama
+ * dibuka: kunci masuk utama ATAU kunci alamat saja sudah cukup.
+ *
  * Perbaikan terpenting versi ini (catatan revisi 1): sesi dan data lokal
  * DIPISAHKAN. Keluar akun atau sesi berakhir hanya menghapus kunci sesi
  * (SecureStore.removeSessionFor) - data lokal per akun (riwayat alamat,
@@ -131,7 +137,7 @@ public class MainActivity extends Activity {
     private static final String PREFS = "qwacky_data";
 
     // Versi aplikasi ini; samakan dengan VERSI_NAMA di build.sh.
-    private static final String VERSI_APLIKASI = "1.1";
+    private static final String VERSI_APLIKASI = "1.2";
     // Alamat GitHub untuk cek pembaruan (rilis terbaru).
     private static final String URL_RILIS_TERBARU =
             "https://api.github.com/repos/pixelxzet/qwacky-android/releases/latest";
@@ -218,8 +224,10 @@ public class MainActivity extends Activity {
     private SecureStore secureStore;
     private SharedPreferences prefs;
 
-    // Sesi akun aktif. token == null berarti belum masuk / sesi berakhir;
-    // data lokal akun TIDAK bergantung pada nilai ini.
+    // Sesi akun aktif. token adalah kunci masuk utama, apiToken kunci
+    // alamat. Akun hasil pulihkan cadangan ekstensi bisa hanya punya
+    // apiToken; itu tetap sesi yang sah. Data lokal akun TIDAK
+    // bergantung pada kedua nilai ini.
     private String token;
     private String apiToken;
     private String username;
@@ -426,6 +434,17 @@ public class MainActivity extends Activity {
     }
 
     /**
+     * Apakah ada akun yang sedang masuk? Aturannya sama seperti saat
+     * aplikasi pertama dibuka: kunci masuk utama ATAU kunci alamat
+     * saja sudah cukup. Akun hasil pulihkan cadangan ekstensi hanya
+     * membawa kunci alamat; memeriksa token saja akan keliru
+     * menganggapnya belum masuk (bug ganti bahasa di v1.1).
+     */
+    private boolean sedangMasuk() {
+        return username != null && (token != null || apiToken != null);
+    }
+
+    /**
      * Terapkan bahasa baru: simpan pilihan, lalu gambar ulang layar
      * yang sedang terbuka di tempat - tanpa membuka ulang aplikasi,
      * tanpa keluar akun, tanpa menyentuh data apa pun.
@@ -434,7 +453,7 @@ public class MainActivity extends Activity {
         inggris = keInggris;
         ApiClient.INGGRIS = inggris;
         prefs.edit().putString(K_BAHASA, inggris ? "en" : "id").apply();
-        if (token == null || wadahKonten == null) {
+        if (!sedangMasuk()) {
             showLogin();
             return;
         }
@@ -4183,6 +4202,17 @@ public class MainActivity extends Activity {
                 "Qwacky update notes, newest first."), 13));
 
         String[][] entri = {
+            {t("Versi 1.2", "Version 1.2"),
+             t("\u2022 Perbaikan: mengganti bahasa di Pengaturan tidak lagi "
+             + "melemparmu ke layar Masuk. Sebelumnya, akun hasil pulihkan cadangan "
+             + "ekstensi selalu diminta masuk lagi setiap kali bahasa diganti, "
+             + "padahal sesinya masih ada. Sekarang bahasa langsung berubah dan "
+             + "kamu tetap di dalam aplikasi.",
+               "\u2022 Fix: changing the language in Settings no longer throws "
+             + "you back to the Sign-in screen. Before this, an account restored "
+             + "from an extension backup was always asked to sign in again whenever "
+             + "the language changed, even though its session was still there. Now "
+             + "the language changes right away and you stay in the app.")},
             {t("Versi 1.1", "Version 1.1"),
              t("\u2022 Tombol \"Periksa pembaruan\" baru di halaman Tentang: aplikasi "
              + "mengecek ke GitHub apakah ada versi yang lebih baru, dan membuka halaman "
@@ -4325,7 +4355,7 @@ public class MainActivity extends Activity {
              + "• A newly created address is copied automatically.\n"
              + "• Settings reorganized: Appearance, Permissions & Features, and Backup & Restore. "
              + "The backup \"Include session\" option now really works.")},
-            {t("Versi 1.1", "Version 1.1"),
+            {t("Versi 1.1 (internal lama)", "Version 1.1 (old internal)"),
              t("Tampilan ditata mengikuti gaya ekstensi Qwacky: warna oranye khas, kartu alamat "
              + "yang lebih ramping, dan tombol buat alamat yang lebih besar.",
                "The look was restyled after the Qwacky extension: its signature orange color, "
