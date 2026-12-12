@@ -48,10 +48,14 @@ import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -107,6 +111,10 @@ import java.util.concurrent.Executors;
  * membuka https://duckduckgo.com/email/ di browser, dan pesan galat
  * di layar Masuk & Kode berbahasa manusia tanpa angka kode.
  *
+ * Rilis terbuka 1.1 menambahkan tombol "Periksa pembaruan" di halaman
+ * Tentang (mengecek rilis terbaru di GitHub, tanpa izin baru) dan nama
+ * pengembang pixelxzet di halaman yang sama.
+ *
  * Perbaikan terpenting versi ini (catatan revisi 1): sesi dan data lokal
  * DIPISAHKAN. Keluar akun atau sesi berakhir hanya menghapus kunci sesi
  * (SecureStore.removeSessionFor) - data lokal per akun (riwayat alamat,
@@ -121,6 +129,12 @@ import java.util.concurrent.Executors;
 public class MainActivity extends Activity {
 
     private static final String PREFS = "qwacky_data";
+
+    // Versi aplikasi ini; samakan dengan VERSI_NAMA di build.sh.
+    private static final String VERSI_APLIKASI = "1.1";
+    // Alamat GitHub untuk cek pembaruan (rilis terbaru).
+    private static final String URL_RILIS_TERBARU =
+            "https://api.github.com/repos/pixelxzet/qwacky-android/releases/latest";
 
     // Kunci umum (tidak per akun).
     private static final String K_ACCOUNTS = "accounts_list";
@@ -4169,6 +4183,15 @@ public class MainActivity extends Activity {
                 "Qwacky update notes, newest first."), 13));
 
         String[][] entri = {
+            {t("Versi 1.1", "Version 1.1"),
+             t("\u2022 Tombol \"Periksa pembaruan\" baru di halaman Tentang: aplikasi "
+             + "mengecek ke GitHub apakah ada versi yang lebih baru, dan membuka halaman "
+             + "unduhannya bila ada.\n"
+             + "\u2022 Nama pengembang di halaman Tentang sekarang pixelxzet.",
+               "\u2022 New \"Check for updates\" button on the About page: the app "
+             + "checks GitHub for a newer version and opens its download page when "
+             + "there is one.\n"
+             + "\u2022 The developer name on the About page is now pixelxzet.")},
             {t("Versi 1.0", "Version 1.0"),
              t("• Rilis terbuka pertama: kode sumber Qwacky untuk Android sekarang "
              + "diterbitkan terbuka supaya bisa dipelajari dan dikembangkan bersama "
@@ -4358,10 +4381,10 @@ public class MainActivity extends Activity {
         nama.setTextColor(C_AKSEN);
         nama.setGravity(Gravity.CENTER);
         kartu.addView(nama);
-        TextView versi = tvLembut(t("Versi 1.0", "Version 1.0"), 14);
+        TextView versi = tvLembut(t("Versi " + VERSI_APLIKASI, "Version " + VERSI_APLIKASI), 14);
         versi.setGravity(Gravity.CENTER);
         kartu.addView(versi);
-        TextView oleh = tv(t("Dibuat oleh zarfen", "Created by zarfen"), 15);
+        TextView oleh = tv(t("Dikembangkan oleh pixelxzet", "Developed by pixelxzet"), 15);
         oleh.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams olp2 = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -4370,17 +4393,148 @@ public class MainActivity extends Activity {
         kartu.addView(oleh);
         TextView ket = tv(t("Aplikasi sumber terbuka untuk DuckDuckGo Email Protection: "
                 + "buat alamat samaran @duck.com agar alamat email aslimu tersembunyi "
-                + "dari pelacak dan spam.",
+                + "dari pelacak dan spam. Berdasarkan proyek Qwacky sumber terbuka.",
                 "An open-source app for DuckDuckGo Email Protection: "
                 + "create @duck.com alias addresses to keep your real email address "
-                + "hidden from trackers and spam."), 14);
+                + "hidden from trackers and spam. Based on the open-source Qwacky project."), 14);
         ket.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams klp2 = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         klp2.setMargins(0, dp(10), 0, 0);
         ket.setLayoutParams(klp2);
         kartu.addView(ket);
+        Button cekPembaruan = btn(t("Periksa pembaruan", "Check for updates"));
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        clp.setMargins(0, dp(16), 0, 0);
+        cekPembaruan.setLayoutParams(clp);
+        cekPembaruan.setOnClickListener(v -> periksaPembaruan(cekPembaruan));
+        kartu.addView(cekPembaruan);
+        TextView ketCek = tvLembut(t("Mengecek versi terbaru di GitHub.",
+                "Checks GitHub for the latest version."), 13);
+        ketCek.setGravity(Gravity.CENTER);
+        kartu.addView(ketCek);
         wadahKonten.addView(kartu);
+    }
+
+    /**
+     * Cek pembaruan: bertanya ke GitHub apakah ada rilis yang lebih baru
+     * dari versi aplikasi ini. Hanya berjalan saat tombolnya diketuk;
+     * tidak ada izin baru dan tidak ada data pengguna yang dikirim.
+     */
+    private void periksaPembaruan(final Button tombol) {
+        if (!tombol.isEnabled()) return;
+        tombol.setEnabled(false);
+        final String teksAwal = tombol.getText().toString();
+        tombol.setText(t("Sedang mengecek\u2026", "Checking\u2026"));
+        bg.execute(() -> {
+            String versiRilis = null;
+            String urlRilis = null;
+            boolean gagal = false;
+            HttpURLConnection conn = null;
+            try {
+                conn = (HttpURLConnection) new URL(URL_RILIS_TERBARU).openConnection();
+                conn.setRequestMethod("GET");
+                conn.setConnectTimeout(15000);
+                conn.setReadTimeout(20000);
+                conn.setRequestProperty("Accept", "application/vnd.github+json");
+                conn.setRequestProperty("User-Agent", "Qwacky-Android/" + VERSI_APLIKASI);
+                int kode = conn.getResponseCode();
+                if (kode < 200 || kode >= 300) throw new Exception("http");
+                StringBuilder sb = new StringBuilder();
+                BufferedReader reader = new BufferedReader(
+                        new InputStreamReader(conn.getInputStream(), "UTF-8"));
+                String baris;
+                while ((baris = reader.readLine()) != null) sb.append(baris);
+                reader.close();
+                JSONObject json = new JSONObject(sb.toString());
+                versiRilis = json.optString("tag_name", "").trim();
+                if (versiRilis.startsWith("v") || versiRilis.startsWith("V")) {
+                    versiRilis = versiRilis.substring(1).trim();
+                }
+                urlRilis = json.optString("html_url", "").trim();
+                if (versiRilis.isEmpty()) gagal = true;
+            } catch (Exception e) {
+                gagal = true;
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+            final String versiAkhir = versiRilis;
+            final String urlAkhir = urlRilis;
+            final boolean gagalAkhir = gagal;
+            ui.post(() -> {
+                tombol.setEnabled(true);
+                tombol.setText(teksAwal);
+                if (isFinishing() || isDestroyed()) return;
+                if (gagalAkhir) {
+                    new AlertDialog.Builder(this)
+                            .setTitle(t("Tidak bisa mengecek", "Could not check"))
+                            .setMessage(t("Pembaruan tidak bisa diperiksa sekarang. "
+                                    + "Periksa koneksi internetmu, lalu coba lagi.",
+                                    "Updates could not be checked right now. "
+                                    + "Check your internet connection, then try again."))
+                            .setPositiveButton(t("Baik", "OK"), null)
+                            .show();
+                } else if (bandingkanVersi(versiAkhir, VERSI_APLIKASI) > 0) {
+                    final String tujuan = (urlAkhir != null
+                            && urlAkhir.startsWith("https://github.com/"))
+                            ? urlAkhir
+                            : "https://github.com/pixelxzet/qwacky-android/releases";
+                    new AlertDialog.Builder(this)
+                            .setTitle(t("Pembaruan tersedia", "Update available"))
+                            .setMessage(t("Versi " + versiAkhir + " sudah tersedia. "
+                                    + "Kamu memakai versi " + VERSI_APLIKASI + ". "
+                                    + "Ketuk Unduh untuk membuka halaman rilisnya di GitHub.",
+                                    "Version " + versiAkhir + " is available. "
+                                    + "You are using version " + VERSI_APLIKASI + ". "
+                                    + "Tap Download to open its release page on GitHub."))
+                            .setNegativeButton(t("Nanti", "Later"), null)
+                            .setPositiveButton(t("Unduh", "Download"), (d, w) -> {
+                                try {
+                                    startActivity(new Intent(Intent.ACTION_VIEW,
+                                            Uri.parse(tujuan)));
+                                } catch (Exception e) {
+                                    toast(t("Tidak bisa membuka browser.",
+                                            "Could not open the browser."));
+                                }
+                            })
+                            .show();
+                } else {
+                    new AlertDialog.Builder(this)
+                            .setTitle(t("Sudah versi terbaru", "Already up to date"))
+                            .setMessage(t("Kamu sudah memakai versi terbaru ("
+                                    + VERSI_APLIKASI + ").",
+                                    "You are already using the latest version ("
+                                    + VERSI_APLIKASI + ")."))
+                            .setPositiveButton(t("Baik", "OK"), null)
+                            .show();
+                }
+            });
+        });
+    }
+
+    /** Bandingkan dua nomor versi bertitik secara numerik (mis. "1.10" > "1.9"). */
+    private int bandingkanVersi(String a, String b) {
+        String[] pa = a.split("\\.");
+        String[] pb = b.split("\\.");
+        int n = Math.max(pa.length, pb.length);
+        for (int i = 0; i < n; i++) {
+            int na = i < pa.length ? angkaAwal(pa[i]) : 0;
+            int nb = i < pb.length ? angkaAwal(pb[i]) : 0;
+            if (na != nb) return na < nb ? -1 : 1;
+        }
+        return 0;
+    }
+
+    /** Angka di awal sepotong versi ("1-beta" -> 1); tanpa angka -> 0. */
+    private int angkaAwal(String potong) {
+        int nilai = 0;
+        for (int i = 0; i < potong.length(); i++) {
+            char c = potong.charAt(i);
+            if (c < '0' || c > '9') break;
+            nilai = nilai * 10 + (c - '0');
+        }
+        return nilai;
     }
 
     // ---------- cadangkan & pulihkan ----------

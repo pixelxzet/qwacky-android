@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/pixelxzet/qwacky-android/releases/tag/v1.0"><img src="https://img.shields.io/badge/version-1.0-orange" alt="Versi 1.0"></a>
+  <a href="https://github.com/pixelxzet/qwacky-android/releases/tag/v1.1"><img src="https://img.shields.io/badge/version-1.1-orange" alt="Versi 1.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Lisensi MIT"></a>
   <img src="https://img.shields.io/badge/platform-Android%208.0%2B-green" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/status-unofficial%20client-yellow" alt="Klien tidak resmi">
@@ -25,7 +25,7 @@
   <a href="#privasi">Privasi</a> •
   <a href="#pasang">Pasang</a> •
   <a href="#pengembangan">Pengembangan</a> •
-  <a href="https://github.com/pixelxzet/qwacky-android/releases/tag/v1.0"><b>Unduh APK</b></a>
+  <a href="https://github.com/pixelxzet/qwacky-android/releases/tag/v1.1"><b>Unduh APK</b></a>
 </p>
 
 > [!IMPORTANT]
@@ -73,10 +73,11 @@ terang, gelap, atau mengikuti pengaturan HP.
 - **Kamu yang pegang kendali:** matikan riwayat lewat Pengaturan, dan alias baru hanya akan disalin — tidak disimpan
 - **Nyaman dilihat:** tema terang, gelap, atau mengikuti HP, dalam Bahasa Indonesia atau English
 - **Masuknya gampang:** cukup nama pengguna dan kode 4 kata yang dikirim ke alamat email aslimu
+- **Cek pembaruan dari GitHub:** ketuk **Periksa pembaruan** di halaman Tentang untuk melihat apakah ada versi yang lebih baru
 
 ## Privasi
 
-- Hanya berbicara ke DuckDuckGo (`quack.duckduckgo.com`) — tidak ke tempat lain
+- Berbicara ke DuckDuckGo (`quack.duckduckgo.com`) untuk aliasmu — dan ke GitHub hanya saat kamu mengetuk **Periksa pembaruan**
 - Semua data tersimpan di HP kamu — tanpa peladen, tanpa analitik, tanpa pelacakan
 - Kunci masuk tersimpan terenkripsi dengan Android Keystore
 - Hanya meminta 2 izin: `INTERNET` dan `ACCESS_NETWORK_STATE`
@@ -84,8 +85,8 @@ terang, gelap, atau mengikuti pengaturan HP.
 
 ## Pasang
 
-Unduh berkas **`qwacky-1.0.apk`** dari
-[halaman Release](https://github.com/pixelxzet/qwacky-android/releases/tag/v1.0),
+Unduh berkas **`qwacky-1.1.apk`** dari
+[halaman Release](https://github.com/pixelxzet/qwacky-android/releases/tag/v1.1),
 lalu:
 
 1. Buka berkasnya di HP dan izinkan pemasangan dari sumber itu bila HP bertanya
@@ -132,7 +133,7 @@ tandatangani ulang APK-nya dengan kuncimu memakai `apksigner`.
 
 ## Kredit & lisensi
 
-Versi Android ini adalah karya turunan dari proyek sumber terbuka
+Versi Android ini dikembangkan oleh **pixelxzet**. Ia adalah karya turunan dari proyek sumber terbuka
 **Qwacky** oleh **Lanshuns**: <https://github.com/Lanshuns/Qwacky> —
 dilisensikan dengan Lisensi MIT (lihat berkas `LICENSE`).
 Terima kasih kepada proyek aslinya.
@@ -153,7 +154,7 @@ Terima kasih kepada proyek aslinya.
 </p>
 
 <p align="center">
-  <a href="https://github.com/pixelxzet/qwacky-android/releases/tag/v1.0"><img src="https://img.shields.io/badge/version-1.0-orange" alt="Version 1.0"></a>
+  <a href="https://github.com/pixelxzet/qwacky-android/releases/tag/v1.1"><img src="https://img.shields.io/badge/version-1.1-orange" alt="Version 1.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/platform-Android%208.0%2B-green" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/status-unofficial%20client-yellow" alt="Unofficial client">
@@ -165,7 +166,7 @@ Terima kasih kepada proyek aslinya.
   <a href="#privacy">Privacy</a> •
   <a href="#install">Install</a> •
   <a href="#development">Development</a> •
-  <a href="https://github.com/pixelxzet/qwacky-android/releases/tag/v1.0"><b>Download the APK</b></a>
+  <a href="https://github.com/pixelxzet/qwacky-android/releases/tag/v1.1"><b>Download the APK</b></a>
 </p>
 
 > [!IMPORTANT]
@@ -212,10 +213,11 @@ follow-system theme.
 - **You are in control:** turn history off in Settings, and new aliases are only copied — never stored
 - **Easy on the eyes:** light, dark, or follow-system theme, in Indonesian or English
 - **Simple sign-in:** just your username and the 4-word code sent to your real email address
+- **Update check from GitHub:** tap **Check for updates** on the About page to see whether a newer version is available
 
 ## Privacy
 
-- Talks only to DuckDuckGo (`quack.duckduckgo.com`) — nowhere else
+- Talks to DuckDuckGo (`quack.duckduckgo.com`) for your aliases — and to GitHub only when you tap **Check for updates**
 - Everything is stored on your phone — no servers, no analytics, no tracking
 - Sign-in keys are stored encrypted with the Android Keystore
 - Only 2 permissions: `INTERNET` and `ACCESS_NETWORK_STATE`
@@ -223,8 +225,8 @@ follow-system theme.
 
 ## Install
 
-Download **`qwacky-1.0.apk`** from the
-[Releases page](https://github.com/pixelxzet/qwacky-android/releases/tag/v1.0),
+Download **`qwacky-1.1.apk`** from the
+[Releases page](https://github.com/pixelxzet/qwacky-android/releases/tag/v1.1),
 then:
 
 1. Open the file on your phone and allow installation from that source if asked
@@ -271,7 +273,7 @@ re-sign the APK with your own key using `apksigner`.
 
 ## Credits & license
 
-This Android version is a derivative work of the open-source **Qwacky**
+This Android version is developed by **pixelxzet**. It is a derivative work of the open-source **Qwacky**
 project by **Lanshuns**: <https://github.com/Lanshuns/Qwacky> — licensed
 under the MIT License (see the `LICENSE` file). Thanks to the original
 project.

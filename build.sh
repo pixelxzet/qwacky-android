@@ -31,8 +31,8 @@ for alat in aapt2 d8 zipalign apksigner; do
 done
 command -v zip >/dev/null 2>&1 || gagal "Perintah 'zip' tidak ditemukan. Pasang paket zip terlebih dahulu."
 
-VERSI_KODE=17
-VERSI_NAMA="1.0"
+VERSI_KODE=18
+VERSI_NAMA="1.1"
 APK_KELUARAN="qwacky.apk"
 
 rm -rf build gen classes dex
